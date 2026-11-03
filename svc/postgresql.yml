@@ -1,0 +1,20 @@
+# This configuration is intended for development purpose, it's **your** responsibility to harden it for production
+services:
+  postgresql:
+    image: entando/entando-postgres-rocky:18.1.1
+    restart: always
+    # Without a volume, the data is lost whenever the container is recreated (e.g. on an image upgrade).
+    # If you want to persist the postgres data, uncomment the lines below.
+    # Mount /var/lib/pgsql (owned by the postgres user in the image): mounting the PGDATA folder
+    # (/var/lib/pgsql/data/userdata) directly makes the container fail on first boot.
+    # A persisted data folder cannot be opened by a newer PostgreSQL major version: use pg_dump/restore to upgrade.
+    # volumes:
+    #   - ~/volumes/entando-bundle-cli/hello-bundle/postgresql/:/var/lib/pgsql/
+    environment:
+      - POSTGRESQL_USER=hello-bundle-user
+      - POSTGRESQL_PASSWORD=hello-bundle-password
+      - POSTGRESQL_DATABASE=hello-bundle
+    # If you want to expose these ports outside your dev PC,
+    # remove the "127.0.0.1:" prefix
+    ports:
+      - 127.0.0.1:5432:5432
